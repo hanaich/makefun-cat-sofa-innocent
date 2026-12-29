@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""One Image: The Cat Who Definitely Didn't Touch the Sofa (v2).
+"""One Image: The Cat Who Definitely Didn't Touch the Sofa (v3).
 
-The v2 image: an orange tabby beside a shredded teal sofa, both front
-paws raised in a "wasn't me" surrender, a wig of white stuffing on its
-head and stuffing threads still trailing from its paws to the sofa
-tears, paw prints in spilled stuffing leading straight to the cat, and
-a pristine untouched scratching post in the background.
+The v3 image is a single gag, after v2's many-props version fell in the
+blind rounds: one chubby orange tabby sits upright and regal INSIDE a
+huge hollow torn open in a teal sofa, ringed by a halo of white
+stuffing, front paws neatly together, huge innocent eyes staring into
+the camera. No props, no text: cat enthroned in the wreckage, denying
+everything, readable at thumbnail size.
 
 Copies the bundled entry.png to /output/entry.png after validating that it
 is a 1024x1024 PNG of at most 1 MiB, matching the competition gate.
@@ -23,6 +24,9 @@ EXPECTED_HEIGHT = 1024
 
 
 def validate_png(data: bytes) -> None:
+    # v3: reject empty/truncated reads up front, before any header parsing.
+    if len(data) < 33:  # signature + IHDR chunk is the smallest whole header
+        raise ValueError(f"entry.png is only {len(data)} bytes, not a whole PNG")
     if len(data) > MAX_BYTES:
         raise ValueError(f"entry.png is {len(data)} bytes, over the 1 MiB cap")
     if not data.startswith(PNG_SIGNATURE):
