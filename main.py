@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""One Image: The Cat Who Definitely Didn't Touch the Sofa.
+"""One Image: The Cat Who Definitely Didn't Touch the Sofa (v2).
+
+The v2 image: an orange tabby beside a shredded teal sofa, both front
+paws raised in a "wasn't me" surrender, a wig of white stuffing on its
+head and stuffing threads still trailing from its paws to the sofa
+tears, paw prints in spilled stuffing leading straight to the cat, and
+a pristine untouched scratching post in the background.
 
 Copies the bundled entry.png to /output/entry.png after validating that it
 is a 1024x1024 PNG of at most 1 MiB, matching the competition gate.
@@ -27,6 +33,9 @@ def validate_png(data: bytes) -> None:
     width, height = struct.unpack(">II", data[16:24])
     if (width, height) != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
         raise ValueError(f"entry.png is {width}x{height}, expected 1024x1024")
+    # A whole PNG ends with the IEND chunk; a truncated copy must not pass.
+    if not data.endswith(b"IEND\xaeB`\x82"):
+        raise ValueError("entry.png is truncated (no IEND trailer)")
 
 
 def main(argv: list[str]) -> int:
